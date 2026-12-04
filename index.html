@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voko — Your Squad's Voice. Nothing Else.</title>
+<meta name="description" content="Voko is a lightweight voice chat app for esports squads. Create a room, share the 6-digit code, and keep talking in the background while you play.">
+<meta property="og:title" content="Voko — Squad Voice Chat">
+<meta property="og:description" content="Lightweight voice chat for esports squads. Background voice, 6-digit room codes, low data mode. Free for Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://voko.rayhanabedin.tech/">
+<meta property="og:image" content="https://voko.rayhanabedin.tech/assets/logo.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0F24; --bg2:#0E1533; --surface:#151C3F; --surface2:#1B2450;
+    --cyan:#22D3EE; --purple:#A855F7; --green:#34F5A5; --danger:#F43F5E;
+    --text:#FFFFFF; --muted:#9AA3C7; --border:rgba(34,211,238,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(600px 400px at 85% -5%, rgba(168,85,247,.20), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(34,211,238,.13), transparent 60%),
+      radial-gradient(500px 400px at 110% 75%, rgba(34,211,238,.10), transparent 60%);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  a{color:var(--cyan)}
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(10,15,36,.78);border-bottom:1px solid rgba(154,163,199,.14)}
+  .nav-in{display:flex;align-items:center;gap:12px;padding:12px 0}
+  .nav-in img.mark{width:36px;height:36px;border-radius:9px}
+  .nav-in .brand{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.5px}
+  .nav-in .sp{flex:1}
+  .nav-in a.link{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;margin-right:18px}
+  .nav-in a.link:hover{color:var(--text)}
+  @media(max-width:560px){.nav-in a.link{display:none}}
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:14px;
+    padding:13px 26px;font-size:1rem;color:#fff;background:linear-gradient(120deg,var(--cyan),var(--purple));
+    box-shadow:0 8px 28px rgba(34,211,238,.30);transition:transform .15s ease, box-shadow .15s ease;border:0;cursor:pointer}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(168,85,247,.38)}
+  .btn.small{padding:9px 18px;font-size:.9rem;border-radius:11px}
+  .btn.ghost{background:var(--surface);border:1.5px solid var(--cyan);color:var(--text);box-shadow:none}
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:64px 0 30px}
+  .hero .logo{width:158px;height:158px;border-radius:36px;box-shadow:0 18px 50px rgba(34,211,238,.25),0 18px 60px rgba(168,85,247,.22)}
+  .hero .wordmark{width:min(300px,72vw);height:auto;margin-top:20px}
+  .hero h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.15;margin-top:10px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.tag{color:var(--muted);font-size:clamp(1rem,3.4vw,1.2rem);max-width:620px;margin:16px auto 0}
+  .hero .cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero .meta{margin-top:16px;color:var(--muted);font-size:.9rem;font-weight:600}
+  .hero .meta b{color:var(--green)}
+  .pill{display:inline-block;margin-top:22px;padding:6px 14px;border:1px solid var(--border);border-radius:999px;background:rgba(21,28,63,.7);color:var(--muted);font-size:.85rem;font-weight:600}
+  .pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 10px var(--green)}
+  /* ---------- sections ---------- */
+  section{padding:56px 0 8px}
+  h2.sec{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.5rem,4.6vw,2.1rem);text-align:center}
+  p.sub{color:var(--muted);text-align:center;max-width:560px;margin:10px auto 0}
+  /* ---------- features ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
+  .card{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid rgba(154,163,199,.15);border-radius:18px;padding:22px}
+  .card .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(168,85,247,.18));border:1px solid var(--border);margin-bottom:14px}
+  .card .ic svg{width:24px;height:24px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.93rem}
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
+  .step{background:var(--surface);border:1px solid rgba(154,163,199,.15);border-radius:18px;padding:24px;text-align:center}
+  .step .num{font-family:'Fredoka',sans-serif;font-weight:700;font-size:2rem;background:linear-gradient(120deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .step h3{margin:8px 0 6px;font-size:1.05rem}
+  .step p{color:var(--muted);font-size:.93rem}
+  .step code{background:var(--bg);border:1px solid var(--border);padding:1px 8px;border-radius:7px;color:var(--cyan);font-weight:700;letter-spacing:2px}
+  /* ---------- screenshots ---------- */
+  .shots{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .shot{width:min(280px,82vw);text-align:center}
+  .shot .frame{border-radius:26px;overflow:hidden;border:1px solid rgba(154,163,199,.25);box-shadow:0 16px 44px rgba(0,0,0,.5);background:#000}
+  .shot img{width:100%;display:block}
+  .shot figcaption{color:var(--muted);font-size:.9rem;margin-top:12px;font-weight:600}
+  /* ---------- faq ---------- */
+  .faq{max-width:720px;margin:34px auto 0}
+  details{background:var(--surface);border:1px solid rgba(154,163,199,.15);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;font-size:1rem;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--cyan);font-size:1.3rem;line-height:1}
+  details[open ] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px;font-size:.95rem}
+  /* ---------- privacy / final ---------- */
+  .privacy{max-width:720px;margin:34px auto 0;background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid rgba(52,245,165,.25);border-radius:18px;padding:26px;text-align:center}
+  .privacy h3{font-family:'Fredoka',sans-serif;font-size:1.25rem;margin-bottom:8px}
+  .privacy p{color:var(--muted);font-size:.95rem}
+  .final{text-align:center;padding:64px 0 20px}
+  .final img{width:84px;height:84px;border-radius:20px}
+  .final h2{font-family:'Fredoka',sans-serif;font-size:clamp(1.5rem,5vw,2.2rem);margin:16px 0 20px}
+  footer{border-top:1px solid rgba(154,163,199,.14);margin-top:56px;padding:26px 0 34px;text-align:center;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--text);text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <img class="mark" src="assets/logo.png" alt="Voko logo">
+    <span class="brand">Voko</span>
+    <span class="sp"></span>
+    <a class="link" href="#features">Features</a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="btn small" href="https://github.com/saif728086-stack/voko/releases/latest/download/voko.apk">Download</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/logo.png" alt="Voko — glowing V logo">
+    <br>
+    <img class="wordmark" src="assets/wordmark.png" alt="Voko">
+    <h1>Your squad's voice. <span class="grad">Nothing else.</span></h1>
+    <p class="tag">Voko is a lightweight voice chat app built for esports squads. No accounts, no clutter — create a room, share the code, and keep talking in the background while you play.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/saif728086-stack/voko/releases/latest/download/voko.apk">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Download for Android
+      </a>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+    <p class="meta"><b>v0.1.8</b> &nbsp;•&nbsp; Android 8.0+ &nbsp;•&nbsp; ~22 MB &nbsp;•&nbsp; Free</p>
+    <div><span class="pill"><i></i>Built for Free Fire squads — works with any game</span></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="sec">Everything your squad needs</h2>
+    <p class="sub">Made to stay out of your way during a match — and to keep working when your game is in front.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v3"/></svg></div>
+        <h3>Background voice</h3>
+        <p>Voice keeps running while your game is open. A live notification stays in your shade the whole match.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h.01M11 12h.01M15 12h.01M17.5 12h.01"/></svg></div>
+        <h3>6-digit room codes</h3>
+        <p>Create a room and get a simple code. Teammates type it in and they're in — no invites, no friend requests.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <h3>Clear, low-latency voice</h3>
+        <p>Noise suppression and echo cancellation keep callouts clean, and you see exactly who is speaking.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.4"/></svg></div>
+        <h3>Low data mode</h3>
+        <p>One switch cuts voice data right down — roughly a few MB per hour — so weak connections still hold a room.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div>
+        <h3>In-room text chat</h3>
+        <p>Can't talk right now? Drop a quick message in the room chat without leaving the game voice.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z"/><path d="m9.5 12 2 2 3.5-4"/></svg></div>
+        <h3>Host controls</h3>
+        <p>The room creator can mute or remove anyone — enforced by the server, not just hidden in the app.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15 9a4 4 0 0 1 0 6M18 7a7.5 7.5 0 0 1 0 10"/></svg></div>
+        <h3>Per-player volume</h3>
+        <p>One teammate too loud, another too quiet? Set each player's volume separately, right from their tile.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0 2 4"/><path d="M20 3v5h-5"/></svg></div>
+        <h3>Auto-reconnect</h3>
+        <p>Connection drops mid-match? Voko reconnects by itself and puts you back in the room.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/></svg></div>
+        <h3>Mute &amp; Leave from notification</h3>
+        <p>Mute yourself or leave the room straight from the lock screen — no need to switch out of your game.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="sec">In a room in under a minute</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Install the APK</h3>
+        <p>Download Voko and install it. If Android asks, allow installs from your browser — that's normal for apps outside the Play Store.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Create a room</h3>
+        <p>Type your in-game name and tap Create Room. You'll get a code like <code>123456</code>.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Share the code &amp; play</h3>
+        <p>Send the code to your squad with the Share button. They join, you open your game — voice stays live in the background.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2 class="sec">See it in action</h2>
+    <p class="sub">Real screenshots from the app — the room screen and the live background notification.</p>
+    <div class="shots">
+      <figure class="shot">
+        <div class="frame"><img src="assets/shot-room.jpg" alt="Voko room screen showing a connected room with chat" loading="lazy"></div>
+        <figcaption>The room — who's in, who's speaking, and chat</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><img src="assets/shot-notification.jpg" alt="Voko background notification with Mute and Leave buttons" loading="lazy"></div>
+        <figcaption>Background notification with Mute &amp; Leave</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec">Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is Voko free?</summary>
+        <p>Yes. Voko is free to download and use — no account, no subscription, no ads inside your matches.</p>
+      </details>
+      <details>
+        <summary>How much data does it use?</summary>
+        <p>Voice uses very little data to begin with, and Low Data Mode cuts it further — roughly a few MB per hour of play. It's built for players on mobile data and weak connections.</p>
+      </details>
+      <details>
+        <summary>Does it work on iPhone?</summary>
+        <p>Not yet. Voko is Android-only for now (Android 8.0 and above).</p>
+      </details>
+      <details>
+        <summary>Is it on the Play Store?</summary>
+        <p>Not yet — for now you download the APK directly from this page. A Play Store release is planned for later.</p>
+      </details>
+      <details>
+        <summary>Do I need to sign up?</summary>
+        <p>No. Open the app, type a name, and join a room. That's it.</p>
+      </details>
+    </div>
+
+    <div class="privacy">
+      <h3>🔒 Privacy, plainly</h3>
+      <p>Voko has no accounts and no sign-up — just the name you type in. Your voice is live only: it is never recorded or stored. Room chat travels between players in the room and isn't kept on a server. No trackers, no data selling — it's a team tool, not a data business.</p>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <img src="assets/logo.png" alt="Voko logo">
+    <h2>Ready to squad up?</h2>
+    <a class="btn" href="https://github.com/saif728086-stack/voko/releases/latest/download/voko.apk">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      Download Voko v0.1.8
+    </a>
+    <p class="meta" style="margin-top:14px;color:var(--muted);font-size:.9rem">Android 8.0+ • ~22 MB • Free</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Made by <a href="https://rayhanabedin.tech">Rayhan Abedin</a> — for his squad, and yours.</p>
+    <p style="margin-top:6px">Voko v0.1.8 • <a href="https://github.com/saif728086-stack/voko">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
