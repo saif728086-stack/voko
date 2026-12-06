@@ -16,36 +16,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0A0F24; --bg2:#0E1533; --surface:#151C3F;
-    --cyan:#22D3EE; --purple:#A855F7; --green:#34F5A5;
-    --text:#FFFFFF; --muted:#9AA3C7; --border:rgba(34,211,238,.28);
+    --bg:#F0F4F8; --bg2:#D6E2EC; --surface:#FFFFFF; --surface2:#E8EFF7;
+    --blue:#2563EB; --cyan:#2563EB; --purple:#06B6D4; --green:#10B981;
+    --text:#121C28; --muted:#64748B; --border:rgba(37,99,235,.30);
+    --card-border:rgba(18,28,40,.08); --shadow:0 10px 30px rgba(30,64,175,.08);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.65;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+  body{background:linear-gradient(180deg,#F0F4F8 0%,#D6E2EC 100%);background-attachment:fixed;color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.65;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     background:
-      radial-gradient(600px 400px at 85% -5%, rgba(168,85,247,.20), transparent 60%),
-      radial-gradient(700px 500px at -10% 30%, rgba(34,211,238,.13), transparent 60%);}
+      radial-gradient(600px 400px at 85% -5%, rgba(6,182,212,.16), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(37,99,235,.10), transparent 60%);}
   .wrap{max-width:680px;margin:0 auto;padding:0 20px;position:relative;z-index:1;width:100%}
   a{color:var(--cyan)}
-  nav{backdrop-filter:blur(12px);background:rgba(10,15,36,.78);border-bottom:1px solid rgba(154,163,199,.14)}
+  nav{backdrop-filter:blur(12px);background:rgba(240,244,248,.85);border-bottom:1px solid rgba(18,28,40,.08)}
   .nav-in{display:flex;align-items:center;gap:12px;padding:12px 0}
   .nav-in img.mark{width:36px;height:36px;border-radius:9px}
   .nav-in .brand{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.5px}
   .nav-in a{text-decoration:none;color:var(--text)}
   main{flex:1}
-  .card{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid rgba(154,163,199,.15);border-radius:22px;padding:34px 28px;margin:36px 0;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .card{background:var(--surface);border:1px solid var(--card-border);border-radius:22px;padding:34px 28px;margin:36px 0;box-shadow:0 18px 50px rgba(30,64,175,.12)}
   .card h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.6rem,5.4vw,2.1rem);line-height:1.2}
   .card h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
   .updated{color:var(--muted);font-size:.9rem;margin-top:8px}
   .card h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.15rem;margin-top:28px;margin-bottom:8px;color:var(--cyan)}
-  .card p{color:#D7DCF2;margin-top:8px;font-size:.98rem}
-  .card ul{margin:8px 0 0 20px;color:#D7DCF2;font-size:.98rem}
+  .card p{color:#3D4B61;margin-top:8px;font-size:.98rem}
+  .card ul{margin:8px 0 0 20px;color:#3D4B61;font-size:.98rem}
   .card li{margin-top:5px}
   .card strong{color:var(--text)}
   footer{padding:22px 0 30px;text-align:center;color:var(--muted);font-size:.9rem;position:relative;z-index:1}
   footer a{color:var(--text);text-decoration:none;font-weight:600}
-  footer a:hover{color:var(--cyan)}
+  footer a:hover{color:var(--blue)}
 </style>
 </head>
 <body>
