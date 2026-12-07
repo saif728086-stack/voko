@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/saif728086-stack/voko/releases/latest/download/voko.apk"><strong>⬇ Download the latest APK (v0.1.8)</strong></a>
+  <a href="https://github.com/saif728086-stack/voko/releases/latest/download/voko.apk"><strong>⬇ Download the latest APK (v1.0)</strong></a>
   &nbsp;•&nbsp;
   <a href="https://voko.rayhanabedin.tech">Website</a>
 </p>
