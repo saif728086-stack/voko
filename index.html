@@ -102,7 +102,47 @@
   footer{border-top:1px solid rgba(18,28,40,.08);margin-top:56px;padding:26px 0 34px;text-align:center;color:var(--muted);font-size:.9rem}
   footer a{color:var(--text);text-decoration:none;font-weight:600}
   footer a:hover{color:var(--blue)}
+  /* ---------- 19 Principles motion pass (Dec 2026): motion only — design, layout, colours untouched ---------- */
+  a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  /* squash & stretch: buttons squash on press and spring back (plain transitions = interruptible) */
+  .btn{transition:transform .28s cubic-bezier(.2,.9,.25,1.35),box-shadow .28s ease}
+  .btn:active{transform:translateY(1px) scale(1.07,.9);transition-duration:.06s,.06s}
+  /* Von Restorff: the hero download is the one standout — a soft pulse ring; nothing else on the page pulses */
+  @keyframes ctaPulse{0%{box-shadow:0 8px 28px rgba(37,99,235,.30),0 0 0 0 rgba(37,99,235,.35)}70%{box-shadow:0 8px 28px rgba(37,99,235,.30),0 0 0 14px rgba(37,99,235,0)}100%{box-shadow:0 8px 28px rgba(37,99,235,.30),0 0 0 0 rgba(37,99,235,0)}}
+  .hero .cta .btn:not(.ghost){animation:ctaPulse 2.4s ease-out infinite}
+  .hero .cta .btn:not(.ghost):hover,.hero .cta .btn:not(.ghost):active{animation:none}
+  /* staggered entrances (classes added by JS only — with no JS the page looks exactly as before) */
+  .rv{opacity:0;transform:translateY(18px)}
+  .rv.in{opacity:1;transform:translateY(0);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.25,1.08);transition-delay:calc(var(--i,0)*70ms)}
+  @keyframes heroUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .hero .logo,.hero .wordmark,.hero h1,.hero p.tag,.hero .cta,.hero .meta,.hero .pill{animation:heroUp .6s cubic-bezier(.2,.9,.25,1.05) both}
+  .hero .wordmark{animation-delay:.07s}.hero h1{animation-delay:.14s}.hero p.tag{animation-delay:.21s}.hero .cta{animation-delay:.28s}.hero .meta{animation-delay:.35s}.hero .pill{animation-delay:.42s}
+  /* rolling number: odometer digits for the app size in the hero meta line */
+  .odo{display:inline-flex;height:1em;overflow:hidden;vertical-align:-.08em;line-height:1}
+  .odo .col{display:inline-flex;flex-direction:column;transition:transform 1s cubic-bezier(.25,.9,.25,1)}
+  .odo .col i{font-style:normal;display:block;height:1em;line-height:1;text-align:center}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* skeleton screen: shimmer on screenshot frames until each image lands */
+  .shot .frame{position:relative;overflow:hidden}
+  .shot .frame:not(.loaded)::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(37,99,235,.10) 50%,transparent 70%);background-size:220% 100%;animation:shimmerMove 1.15s linear infinite}
+  @keyframes shimmerMove{from{background-position:180% 0}to{background-position:-80% 0}}
+  .shot img{opacity:0;transition:opacity .45s ease}
+  .shot .frame.loaded img{opacity:1}
+  /* FAQ answers glide in when opened; the summary answers a tap instantly */
+  details[open ] p{animation:faqIn .32s ease both}
+  @keyframes faqIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+  summary{transition:color .18s ease}
+  summary:active{color:var(--blue)}
+  /* reduced motion: everything lands in its final state, instantly */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .rv{opacity:1;transform:none}
+    .shot img{opacity:1}
+    .hero .cta .btn:not(.ghost){animation:none}
+  }
 </style>
+<noscript><style>.shot img{opacity:1}</style></noscript>
 </head>
 <body>
 
@@ -286,6 +326,72 @@
     <p style="margin-top:6px">Voko v1.0 • <a href="https://github.com/saif728086-stack/voko">GitHub</a></p>
   </div>
 </footer>
+
+<script>
+/* 19 Principles motion pass: staggered entrances, one rolling number, screenshot skeletons.
+   Progressive enhancement only — with JS off, the page is exactly as before. */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* staggering: feature cards, steps, screenshots and FAQ items rise in one after another */
+  var items = [];
+  ['#features .card', '#how .step', '#shots .shot', '#faq details'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el, i){
+      el.style.setProperty('--i', i % 4);
+      el.classList.add('rv');
+      items.push(el);
+    });
+  });
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+  /* rolling number: the "~22 MB" app size in the hero meta line rolls its digits into place */
+  var meta = document.querySelector('.hero .meta');
+  if(meta){
+    Array.prototype.slice.call(meta.childNodes).forEach(function(node){
+      if(node.nodeType !== 3 || node.textContent.indexOf('22') === -1) return;
+      var parts = node.textContent.split('22');
+      var frag = document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(parts[0]));
+      var wrap = document.createElement('span');
+      var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = '22'; wrap.appendChild(sr);
+      var odo = document.createElement('span'); odo.className = 'odo'; odo.setAttribute('aria-hidden', 'true');
+      [2, 2].forEach(function(d){
+        var col = document.createElement('span'); col.className = 'col'; col.dataset.d = d;
+        for(var n = 0; n <= 9; n++){ var i = document.createElement('i'); i.textContent = n; col.appendChild(i); }
+        odo.appendChild(col);
+      });
+      wrap.appendChild(odo);
+      frag.appendChild(wrap);
+      frag.appendChild(document.createTextNode(parts.slice(1).join('22')));
+      node.parentNode.replaceChild(frag, node);
+      setTimeout(function(){
+        odo.querySelectorAll('.col').forEach(function(col, j){
+          col.style.transitionDelay = (j * 110) + 'ms';
+          col.style.transform = 'translateY(-' + col.dataset.d + 'em)';
+        });
+      }, 500);
+    });
+  }
+  /* skeleton screens: shimmer on each screenshot frame until the image actually lands */
+  document.querySelectorAll('.shot .frame').forEach(function(f){
+    var img = f.querySelector('img');
+    if(!img){ f.classList.add('loaded'); return; }
+    if(img.complete && img.naturalWidth) f.classList.add('loaded');
+    else {
+      img.addEventListener('load', function(){ f.classList.add('loaded'); });
+      img.addEventListener('error', function(){ f.classList.add('loaded'); });
+    }
+  });
+  setTimeout(function(){
+    document.querySelectorAll('.shot .frame:not(.loaded)').forEach(function(f){ f.classList.add('loaded'); });
+  }, 3000);
+})();
+</script>
 
 </body>
 </html>
