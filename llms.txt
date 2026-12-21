@@ -1,0 +1,9 @@
+# Voko
+
+> Voko is a free, lightweight Android voice chat app for esports squads, made by Rayhan Abedin.
+
+Create a room, share the 6-digit code, and keep talking in the background while you play. Features include background voice, low data mode, in-room text chat, host controls, and per-player volume.
+
+- Website / download: https://voko.rayhanabedin.tech/
+- Privacy policy: https://voko.rayhanabedin.tech/privacy.html
+- Author: Rayhan Abedin — https://rayhanabedin.tech/
