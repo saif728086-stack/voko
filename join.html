@@ -9,8 +9,8 @@
 <meta property="og:description" content="Tap to join a Voko voice room — lightweight squad voice chat for Android.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://voko.rayhanabedin.tech/assets/logo.png">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
 
 <nav>
   <div class="wrap nav-in">
-    <img class="mark" src="assets/logo.png" alt="Voko logo">
+    <img class="mark" src="/assets/logo.png" alt="Voko logo">
     <span class="brand">Voko</span>
   </div>
 </nav>
@@ -64,9 +64,8 @@
 <main>
   <div class="wrap">
     <div class="card">
-      <img class="logo" src="assets/logo.png" alt="Voko — glowing V logo">
+      <img class="logo" src="/assets/logo.png" alt="Voko — glowing V logo">
       <h1 id="heading">You've been invited to a <span class="grad">Voko room</span></h1>
-      <div id="codeBox" class="code" style="display:none"></div>
       <p id="subtext">Open the Voko app to jump straight into the room — or download it free if you don't have it yet.</p>
       <div class="cta">
         <a class="btn" id="btnOpen" href="#" style="display:none">Open in Voko app</a>
@@ -85,26 +84,30 @@
 
 <script>
   (function () {
-    var room = new URLSearchParams(window.location.search).get("room") || "";
-    room = room.trim();
-    var valid = /^\d{6}$/.test(room);
-    var heading = document.getElementById("heading");
-    var codeBox = document.getElementById("codeBox");
-    var subtext = document.getElementById("subtext");
+    // Opaque invite link: /join/<token> (or ?t=<token>) — no room code in
+    // the link or on this page. Old ?room=XXXXXX links still open the app.
+    var params = new URLSearchParams(window.location.search);
+    var parts = window.location.pathname.split("/").filter(Boolean);
+    var token = "";
+    if (parts.length >= 2 && parts[0] === "join") token = parts[1];
+    if (!/^[A-Za-z0-9]{16,32}$/.test(token)) token = params.get("t") || "";
+    var room = (params.get("room") || "").trim();
     var btnOpen = document.getElementById("btnOpen");
     var btnDownload = document.getElementById("btnDownload");
-    if (valid) {
-      heading.innerHTML = "You've been invited to <span class=\"grad\">Voko room</span>";
-      codeBox.textContent = room;
-      codeBox.style.display = "inline-block";
+    var subtext = document.getElementById("subtext");
+    if (/^[A-Za-z0-9]{16,32}$/.test(token)) {
+      btnOpen.href = "voko://join/" + encodeURIComponent(token);
+      btnOpen.style.display = "inline-flex";
+      btnDownload.className = "btn ghost";
+      setTimeout(function () { window.location.href = btnOpen.href; }, 600);
+    } else if (/^\d{6}$/.test(room)) {
       btnOpen.href = "voko://join?room=" + encodeURIComponent(room);
       btnOpen.style.display = "inline-flex";
       btnDownload.className = "btn ghost";
     } else {
-      // No (valid) code in the link: explain the manual route instead.
-      subtext.textContent = "This invite link is missing its room code. Open the Voko app and type the 6-digit code your teammate sent you — or download the app first:";
+      subtext.textContent = "This invite link is incomplete or has expired. Ask your teammate to share a fresh invite link from inside their room — or download Voko first:";
       btnDownload.className = "btn";
-      document.getElementById("hint").textContent = "Ask your teammate to share the room code again from inside their room.";
+      document.getElementById("hint").textContent = "Invite links stay valid for 7 days.";
     }
   })();
 </script>
