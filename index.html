@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://voko.rayhanabedin.tech/">
 <meta property="og:image" content="https://voko.rayhanabedin.tech/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F0F4F8">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,18 +50,19 @@
   .btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(6,182,212,.38)}
   .btn.small{padding:9px 18px;font-size:.9rem;border-radius:11px}
   .btn.ghost{background:var(--surface);border:1.5px solid var(--blue);color:var(--blue);box-shadow:none}
-  /* ---------- hero ---------- */
-  .hero{text-align:center;padding:64px 0 30px}
-  .hero .logo{width:158px;height:158px;border-radius:36px;box-shadow:0 18px 50px rgba(37,99,235,.16),0 18px 60px rgba(6,182,212,.14)}
-  .hero .wordmark{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(2.6rem,10vw,3.6rem);letter-spacing:6px;color:var(--text);line-height:1;margin-top:16px}
-  .hero h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.15;margin-top:10px}
+  /* ---------- hero (demo Web screen style: headline, download, big mascot, chips) ---------- */
+  .hero{text-align:center;padding:56px 0 30px}
+  @keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+  .hero h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(2.3rem,8vw,3.6rem);line-height:1.14;letter-spacing:-.5px}
   .hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.tag{color:var(--muted);font-size:clamp(1rem,3.4vw,1.2rem);max-width:620px;margin:16px auto 0}
-  .hero .cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .hero .meta{margin-top:16px;color:var(--muted);font-size:.9rem;font-weight:600}
+  .hero p.tag{color:var(--muted);font-size:clamp(1rem,3.4vw,1.15rem);max-width:560px;margin:16px auto 0}
+  .hero .cta{margin-top:26px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero .cta .btn{padding:16px 34px;font-size:1.05rem;border-radius:16px}
+  .hero .meta{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:600}
   .hero .meta b{color:var(--green)}
-  .pill{display:inline-block;margin-top:22px;padding:6px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:var(--shadow);color:var(--muted);font-size:.85rem;font-weight:600}
-  .pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 10px var(--green)}
+  .hero .mascot{display:block;width:clamp(260px,72vw,380px);height:auto;margin:26px auto 0;filter:drop-shadow(0 16px 26px rgba(37,99,235,.20));animation:mascotBob 3.2s ease-in-out infinite}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+  .hero .chips span{background:var(--surface);border:1px solid #DCE6F0;color:#3D4B61;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px;box-shadow:var(--shadow)}
   /* ---------- sections ---------- */
   section{padding:56px 0 8px}
   h2.sec{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.5rem,4.6vw,2.1rem);text-align:center}
@@ -98,6 +101,8 @@
   .privacy p{color:var(--muted);font-size:.95rem}
   .final{text-align:center;padding:64px 0 20px}
   .final img{width:84px;height:84px;border-radius:20px}
+  .final .final-top{display:flex;align-items:center;justify-content:center;gap:18px}
+  .final img.mascot{width:96px;height:auto;border-radius:0;filter:drop-shadow(0 10px 20px rgba(37,99,235,.20));animation:mascotBob 3.2s ease-in-out infinite}
   .final h2{font-family:'Fredoka',sans-serif;font-size:clamp(1.5rem,5vw,2.2rem);margin:16px 0 20px}
   footer{border-top:1px solid rgba(18,28,40,.08);margin-top:56px;padding:26px 0 34px;text-align:center;color:var(--muted);font-size:.9rem}
   footer a{color:var(--text);text-decoration:none;font-weight:600}
@@ -115,8 +120,8 @@
   .rv{opacity:0;transform:translateY(18px)}
   .rv.in{opacity:1;transform:translateY(0);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.25,1.08);transition-delay:calc(var(--i,0)*70ms)}
   @keyframes heroUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-  .hero .logo,.hero .wordmark,.hero h1,.hero p.tag,.hero .cta,.hero .meta,.hero .pill{animation:heroUp .6s cubic-bezier(.2,.9,.25,1.05) both}
-  .hero .wordmark{animation-delay:.07s}.hero h1{animation-delay:.14s}.hero p.tag{animation-delay:.21s}.hero .cta{animation-delay:.28s}.hero .meta{animation-delay:.35s}.hero .pill{animation-delay:.42s}
+  .hero h1,.hero p.tag,.hero .cta,.hero .meta,.hero .mascot-wrap,.hero .chips{animation:heroUp .6s cubic-bezier(.2,.9,.25,1.05) both}
+  .hero p.tag{animation-delay:.07s}.hero .cta{animation-delay:.14s}.hero .meta{animation-delay:.21s}.hero .mascot-wrap{animation-delay:.28s}.hero .chips{animation-delay:.42s}
   /* rolling number: odometer digits for the app size in the hero meta line */
   .odo{display:inline-flex;height:1em;overflow:hidden;vertical-align:-.08em;line-height:1}
   .odo .col{display:inline-flex;flex-direction:column;transition:transform 1s cubic-bezier(.25,.9,.25,1)}
@@ -141,6 +146,34 @@
     .shot img{opacity:1}
     .hero .cta .btn:not(.ghost){animation:none}
   }
+
+  /* ---------- professional polish pass (Dec 2026): smooth, zero layout jump ---------- */
+  html{scrollbar-gutter:stable;scroll-padding-top:84px}
+  ::selection{background:rgba(37,99,235,.22)}
+  section[id]{scroll-margin-top:84px}
+  /* download click: button box never changes size — press/hover are transform-only,
+     text never swaps, icon can't shrink, label can't wrap mid-press */
+  .btn{white-space:nowrap;justify-content:center;-webkit-user-select:none;user-select:none}
+  .btn svg{flex:none}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:3px}
+  .hero .cta .btn{min-height:58px}
+  /* reserved image space: nothing shifts while images/fonts settle */
+  .shot img{height:auto;aspect-ratio:auto}
+  img{max-width:100%}
+  /* gentle hover life on cards, steps, chips, shots — transform/shadow only */
+  .card,.step{transition:transform .32s cubic-bezier(.2,.9,.25,1),box-shadow .32s ease}
+  .card:hover,.step:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(30,64,175,.13)}
+  .hero .chips span{transition:transform .28s cubic-bezier(.2,.9,.25,1.2),border-color .28s ease}
+  .hero .chips span:hover{transform:translateY(-2px);border-color:rgba(37,99,235,.45)}
+  .shot .frame{transition:transform .35s cubic-bezier(.2,.9,.25,1),box-shadow .35s ease}
+  .shot:hover .frame{transform:translateY(-4px);box-shadow:0 22px 48px rgba(30,64,175,.16)}
+  .nav-in a.link{transition:color .22s ease}
+  details{transition:border-color .28s ease,box-shadow .28s ease}
+  details:hover{border-color:rgba(37,99,235,.35)}
+  footer a{transition:color .22s ease}
+  @media (prefers-reduced-motion: reduce){
+    .card:hover,.step:hover,.shot:hover .frame,.hero .chips span:hover{transform:none}
+  }
 </style>
 <noscript><style>.shot img{opacity:1}</style></noscript>
 </head>
@@ -148,7 +181,7 @@
 
 <nav>
   <div class="wrap nav-in">
-    <img class="mark" src="assets/logo.png" alt="Voko logo">
+    <img class="mark" src="assets/logo.png" alt="Voko logo" width="512" height="512">
     <span class="brand">Voko</span>
     <span class="sp"></span>
     <a class="link" href="#features">Features</a>
@@ -160,20 +193,18 @@
 
 <header class="hero">
   <div class="wrap">
-    <img class="logo" src="assets/logo.png" alt="Voko — glowing V logo">
-    <br>
-    <div class="wordmark" role="img" aria-label="Voko">VOKO</div>
-    <h1>Your squad's voice. <span class="grad">Nothing else.</span></h1>
-    <p class="tag">Voko is a lightweight voice chat app built for esports squads. No accounts, no clutter — create a room, share the code, and keep talking in the background while you play.</p>
+    <h1>Your squad's voice.<br><span class="grad">Nothing else.</span></h1>
+    <p class="tag">A lightweight voice chat app for esports squads. Create a room, share the 6-digit code, and keep talking in the background while you play.</p>
     <div class="cta">
       <a class="btn" href="https://github.com/saif728086-stack/voko/releases/latest/download/voko.apk">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-        Download for Android
+        Download Voko v1.0.22 (latest)
       </a>
       <a class="btn ghost" href="#how">How it works</a>
     </div>
-    <p class="meta"><b>v1.0.22</b> &nbsp;•&nbsp; Android 8.0+ &nbsp;•&nbsp; ~22 MB &nbsp;•&nbsp; Free</p>
-    <div><span class="pill"><i></i>Built for Free Fire squads — works with any game</span></div>
+    <p class="meta"><b>v1.0.22 (latest)</b> &nbsp;•&nbsp; Android 8.0+ &nbsp;•&nbsp; ~22 MB &nbsp;•&nbsp; Free</p>
+    <span class="mascot-wrap" style="display:block"><img class="mascot" src="assets/mascot.webp" alt="Voko mascot — the echo spirit, celebrating" width="640" height="528"></span>
+    <div class="chips"><span>Background voice</span><span>6-digit rooms</span><span>Low data mode</span><span>No ads</span></div>
   </div>
 </header>
 
@@ -260,15 +291,15 @@
     <p class="sub">Real screenshots from the app — the room screen and the live background notification.</p>
     <div class="shots">
       <figure class="shot">
-        <div class="frame"><img src="assets/shot-home.jpg" alt="Voko home screen with the bars logo, name field, and Create Room and Join buttons" loading="lazy"></div>
+        <div class="frame"><img width="720" height="1436" src="assets/shot-home.jpg" alt="Voko home screen with the bars logo, name field, and Create Room and Join buttons" loading="lazy"></div>
         <figcaption>Home — create or join in seconds</figcaption>
       </figure>
       <figure class="shot">
-        <div class="frame"><img src="assets/shot-room.jpg" alt="Voko room screen showing a connected room with chat" loading="lazy"></div>
+        <div class="frame"><img width="720" height="1451" src="assets/shot-room.jpg" alt="Voko room screen showing a connected room with chat" loading="lazy"></div>
         <figcaption>The room — who's in, who's speaking, and chat</figcaption>
       </figure>
       <figure class="shot">
-        <div class="frame"><img src="assets/shot-notification.jpg" alt="Voko background notification with Mute and Leave buttons" loading="lazy"></div>
+        <div class="frame"><img width="720" height="181" src="assets/shot-notification.jpg" alt="Voko background notification with Mute and Leave buttons" loading="lazy"></div>
         <figcaption>Background notification with Mute &amp; Leave</figcaption>
       </figure>
     </div>
@@ -310,11 +341,14 @@
 
 <div class="final">
   <div class="wrap">
-    <img src="assets/logo.png" alt="Voko logo">
+    <div class="final-top">
+      <img src="assets/logo.png" alt="Voko logo" width="512" height="512">
+      <img class="mascot" src="assets/mascot.webp" alt="Voko mascot — the echo spirit" width="640" height="528" loading="lazy">
+    </div>
     <h2>Ready to squad up?</h2>
     <a class="btn" href="https://github.com/saif728086-stack/voko/releases/latest/download/voko.apk">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-      Download Voko v1.0.22
+      Download Voko v1.0.22 (latest)
     </a>
     <p class="meta" style="margin-top:14px;color:var(--muted);font-size:.9rem">Android 8.0+ • ~22 MB • Free</p>
   </div>
@@ -334,7 +368,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* staggering: feature cards, steps, screenshots and FAQ items rise in one after another */
   var items = [];
-  ['#features .card', '#how .step', '#shots .shot', '#faq details'].forEach(function(sel){
+  ['#features .card', '#how .step', '#shots .shot', '#faq details', 'h2.sec', 'p.sub', '.privacy', '.final'].forEach(function(sel){
     document.querySelectorAll(sel).forEach(function(el, i){
       el.style.setProperty('--i', i % 4);
       el.classList.add('rv');
