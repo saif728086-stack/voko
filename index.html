@@ -81,11 +81,14 @@
   .step h3{margin:8px 0 6px;font-size:1.05rem}
   .step p{color:var(--muted);font-size:.93rem}
   .step code{background:var(--surface2);border:1px solid var(--border);padding:1px 8px;border-radius:7px;color:var(--blue);font-weight:700;letter-spacing:2px}
-  /* ---------- screenshots ---------- */
-  .shots{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-  .shot{width:min(280px,82vw);text-align:center}
-  .shot .frame{border-radius:26px;border:1px solid var(--card-border);box-shadow:0 16px 40px rgba(30,64,175,.12);background:#fff;padding:10px}
-  .shot img{width:100%;display:block;border-radius:17px}
+  /* ---------- screenshots: Appsons preview cards, horizontal scroll-snap row ---------- */
+  .shots{display:flex;gap:22px;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:10px 4px 24px;scrollbar-width:thin;scrollbar-color:rgba(37,99,235,.35) transparent}
+  .shots::-webkit-scrollbar{height:6px}
+  .shots::-webkit-scrollbar-track{background:transparent}
+  .shots::-webkit-scrollbar-thumb{background:rgba(37,99,235,.35);border-radius:999px}
+  .shot{flex:0 0 auto;width:min(280px,78vw);text-align:center;scroll-snap-align:center}
+  .shot .frame{border-radius:26px;border:1px solid var(--card-border);box-shadow:0 16px 40px rgba(30,64,175,.16);background:#0B3B8F}
+  .shot img{width:100%;height:auto;display:block;border-radius:26px}
   .shot figcaption{color:var(--muted);font-size:.9rem;margin-top:12px;font-weight:600}
   /* ---------- faq ---------- */
   .faq{max-width:720px;margin:34px auto 0}
@@ -288,19 +291,27 @@
 <section id="shots">
   <div class="wrap">
     <h2 class="sec">See it in action</h2>
-    <p class="sub">Real screenshots from the app — home, the room, and in-room chat.</p>
+    <p class="sub">Swipe through the highlights — voice, rooms, chat, and the new look.</p>
     <div class="shots">
       <figure class="shot">
-        <div class="frame"><img width="720" height="1430" src="assets/shot-home.jpg" alt="Voko home screen with the mascot greeting card, Create squad room button, and join code boxes" loading="lazy"></div>
-        <figcaption>Home — create or join in seconds</figcaption>
+        <div class="frame"><img width="720" height="1280" src="assets/preview-1.jpg" alt="Voko preview card — Voice only. Nothing else." loading="lazy"></div>
+        <figcaption>Voice only. Nothing else.</figcaption>
       </figure>
       <figure class="shot">
-        <div class="frame"><img width="720" height="1430" src="assets/shot-room.jpg" alt="Voko room screen with the sleepy mascot waiting for the squad" loading="lazy"></div>
-        <figcaption>The room — clear voice while you play</figcaption>
+        <div class="frame"><img width="720" height="1280" src="assets/preview-2.jpg" alt="Voko preview card — Your squad, one tap away" loading="lazy"></div>
+        <figcaption>Your squad, one tap away</figcaption>
       </figure>
       <figure class="shot">
-        <div class="frame"><img width="720" height="1430" src="assets/shot-chat.jpg" alt="Voko in-room chat panel with message input and Send button" loading="lazy"></div>
-        <figcaption>In-room chat — without leaving the game</figcaption>
+        <div class="frame"><img width="720" height="1280" src="assets/preview-3.jpg" alt="Voko preview card — Clear voice while you play" loading="lazy"></div>
+        <figcaption>Clear voice while you play</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><img width="720" height="1280" src="assets/preview-4.jpg" alt="Voko preview card — Chat without leaving the game" loading="lazy"></div>
+        <figcaption>Chat without leaving the game</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><img width="720" height="1280" src="assets/preview-5.jpg" alt="Voko preview card — Meet Voko's new look" loading="lazy"></div>
+        <figcaption>Meet Voko's new look</figcaption>
       </figure>
     </div>
   </div>
