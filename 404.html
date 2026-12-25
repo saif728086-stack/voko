@@ -69,9 +69,11 @@
       <p id="subtext">Open the Voko app to jump straight into the room — or download it free if you don't have it yet.</p>
       <div class="cta">
         <a class="btn" id="btnOpen" href="#" style="display:none">Open in Voko app</a>
+        <button class="btn" id="btnCopy" type="button" style="display:none">Copy invite code</button>
         <a class="btn ghost" id="btnDownload" href="https://github.com/saif728086-stack/voko/releases/latest/download/voko.apk">Download Voko</a>
       </div>
-      <p class="hint" id="hint">Don't have Voko yet? Download it first, install, then tap the invite link again.</p>
+      <p class="hint" id="copyStatus" style="display:none"></p>
+      <p class="hint" id="hint">Don't have Voko yet? Download and install it, then open this link to join the room.</p>
     </div>
   </div>
 </main>
@@ -86,24 +88,89 @@
   (function () {
     // Opaque invite link: /join/<token> (or ?t=<token>) — no room code in
     // the link or on this page. Old ?room=XXXXXX links still open the app.
+    // Referral link: /join?ref=CODE (or /r/CODE) — the ref code is passed
+    // into the app deep link so the friend's first room join credits the
+    // inviter. It is also kept in localStorage (30 days) so re-opening
+    // this page after installing still carries it.
     var params = new URLSearchParams(window.location.search);
     var parts = window.location.pathname.split("/").filter(Boolean);
     var token = "";
     if (parts.length >= 2 && parts[0] === "join") token = parts[1];
     if (!/^[A-Za-z0-9]{16,32}$/.test(token)) token = params.get("t") || "";
     var room = (params.get("room") || "").trim();
+    var ref = (params.get("ref") || "").trim().toUpperCase();
+    if (!/^[A-HJ-KM-NP-Z2-9]{8}$/.test(ref) && parts.length >= 2 && parts[0] === "r") {
+      ref = parts[1].trim().toUpperCase();
+    }
+    if (/^[A-HJ-KM-NP-Z2-9]{8}$/.test(ref)) {
+      try { localStorage.setItem("voko_ref", JSON.stringify({ ref: ref, at: Date.now() })); } catch (e) {}
+    } else {
+      ref = "";
+      try {
+        var saved = JSON.parse(localStorage.getItem("voko_ref") || "null");
+        if (saved && /^[A-HJ-KM-NP-Z2-9]{8}$/.test(saved.ref || "")
+            && Date.now() - (saved.at || 0) < 30 * 24 * 60 * 60 * 1000) ref = saved.ref;
+      } catch (e) {}
+    }
+    var refQuery = ref ? "ref=" + encodeURIComponent(ref) : "";
     var btnOpen = document.getElementById("btnOpen");
     var btnDownload = document.getElementById("btnDownload");
     var subtext = document.getElementById("subtext");
     if (/^[A-Za-z0-9]{16,32}$/.test(token)) {
-      btnOpen.href = "voko://join/" + encodeURIComponent(token);
+      btnOpen.href = "voko://join/" + encodeURIComponent(token) + (refQuery ? "?" + refQuery : "");
       btnOpen.style.display = "inline-flex";
       btnDownload.className = "btn ghost";
       setTimeout(function () { window.location.href = btnOpen.href; }, 600);
     } else if (/^\d{6}$/.test(room)) {
-      btnOpen.href = "voko://join?room=" + encodeURIComponent(room);
+      btnOpen.href = "voko://join?room=" + encodeURIComponent(room) + (refQuery ? "&" + refQuery : "");
       btnOpen.style.display = "inline-flex";
       btnDownload.className = "btn ghost";
+    } else if (ref) {
+      document.getElementById("heading").innerHTML =
+        'Your friend invited you to <span class="grad">Voko</span>';
+      subtext.textContent = "Download Voko free, install it, and open the app — then join any room and your friend gets the invite credit. No need to tap this link again.";
+      btnOpen.href = "voko://join?" + refQuery;
+      btnOpen.style.display = "inline-flex";
+      btnDownload.className = "btn ghost";
+      document.getElementById("hint").textContent =
+        "Already have Voko? Tap \"Open in Voko app\" and join any room.";
+      // Clipboard referral: copy VOKO-REF-CODE so the app detects it on
+      // first launch after install — no second tap on this link needed.
+      var tokenText = "VOKO-REF-" + ref;
+      var btnCopy = document.getElementById("btnCopy");
+      var copyStatus = document.getElementById("copyStatus");
+      btnCopy.style.display = "inline-flex";
+      function showCopied() {
+        copyStatus.style.display = "block";
+        copyStatus.textContent = "Invite code copied — now install Voko and open it. That's all!";
+        btnCopy.textContent = "Invite code copied";
+      }
+      function copyToken() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(tokenText).then(showCopied, function () { fallbackCopy(); });
+        }
+        fallbackCopy();
+        return Promise.resolve();
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = tokenText;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          if (document.execCommand("copy")) showCopied();
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+      btnCopy.addEventListener("click", copyToken);
+      // A tap on Download/Open is a user gesture — copy then too, in
+      // case the automatic copy on load was blocked by the browser.
+      btnDownload.addEventListener("click", copyToken);
+      btnOpen.addEventListener("click", copyToken);
+      copyToken();
+      setTimeout(function () { window.location.href = btnOpen.href; }, 600);
     } else {
       subtext.textContent = "This invite link is incomplete or has expired. Ask your teammate to share a fresh invite link from inside their room — or download Voko first:";
       btnDownload.className = "btn";
